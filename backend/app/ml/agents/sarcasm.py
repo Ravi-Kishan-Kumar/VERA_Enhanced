@@ -227,7 +227,7 @@ class SarcasmDetector:
         is_sarcastic = False
         confidence = 0.0
 
-        if n_defects >= 1 and (n_overt >= 1 or n_sarcastic >= 2 or n_defects >= 2):
+        if n_sarcastic >= 1 and n_defects >= 1 and (n_overt >= 1 or n_sarcastic >= 2 or n_defects >= 2):
             is_sarcastic = True
             confidence = min(0.98, 0.75 + 0.06 * (n_sarcastic + n_defects))
         elif star_rating is not None and star_rating >= 4.0 and n_defects >= 2:

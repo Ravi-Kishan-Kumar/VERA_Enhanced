@@ -2,14 +2,16 @@ import { ArrowRight, CircleHelp, Scale, ShieldCheck, Tags } from "lucide-react"
 import Link from "next/link"
 
 import { PipelineDiagram } from "@/components/vera/pipeline-diagram"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { benchmarkRounds, type CompletedBenchmarkRound } from "@/content/benchmarks"
+import { agentEvaluations, aspectEvaluations, benchmarkRounds, type CompletedBenchmarkRound } from "@/content/benchmarks"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata = pageMetadata("Methodology", "How VERA combines review signals, aspect sentiment, and honest uncertainty, with transparent model limitations.", "/about")
 
 const toc = [
   ["pipeline", "Signal pipeline"],
+  ["agents", "Agent metrics"],
   ["uncertainty", "Honest uncertainty"],
   ["rankings", "Fair rankings"],
   ["labels", "Labels and validation"],
@@ -23,7 +25,7 @@ function BenchmarkResults({ round }: { round: CompletedBenchmarkRound }) {
     { label: "Held-out test MAE", vera: String(round.heldOut.veraMae), reference: `Stars ${round.heldOut.starsMae}` },
     { label: "90% interval coverage", vera: `${round.coverage.value}%`, reference: `n = ${round.coverage.reviews}` },
     { label: "Label agreement κ", vera: String(round.agreement.selfKappa), reference: `LLM ref. ${round.agreement.referenceLlmKappa.toFixed(3)}` },
-    { label: "Median CPU latency", vera: `≈ ${round.latency.medianCpuSeconds}s`, reference: `max ${round.latency.maxCpuSeconds}s / ${round.latency.reviews}` },
+    { label: `${round.latency.kind} CPU latency`, vera: `≈ ${round.latency.valueSeconds}s`, reference: `max ${round.latency.maxSeconds}s / ${round.latency.scope}` },
   ]
 
   return (
@@ -84,6 +86,95 @@ export default function AboutPage() {
             <div className="mt-7"><PipelineDiagram/></div>
           </section>
 
+          <section id="agents" className="mt-14 scroll-mt-28 border-t border-border pt-10">
+            <div className="max-w-[68ch]">
+              <p className="eyebrow">Agent &amp; Stage Metrics</p>
+              <h2 className="section-heading mt-3">Per-agent evaluation evidence.</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">Only trained ML stages and post-fusion calibration have held-out evaluation metrics in the completed reports. Deterministic and heuristic agents are listed explicitly without fabricated numbers.</p>
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-card border border-border bg-card">
+              <div className="divide-y divide-border md:hidden">
+                {agentEvaluations.map((row) => (
+                  <div key={row.agent} className="grid gap-2 p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-foreground">{row.agent}</span>
+                      <Badge variant={row.status === "measured" ? "secondary" : "outline"} className="text-[11px]">
+                        {row.status === "measured" ? "Measured" : "Heuristic / Rule"}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground">{row.modelType}</p>
+                    <p className="metric-number text-sm font-semibold text-foreground">{row.primaryMetrics}</p>
+                    <p className="text-xs leading-5 text-muted-foreground">{row.secondaryMetrics}</p>
+                    <p className="text-[11px] text-muted-foreground">Split: {row.evaluationSplit}</p>
+                  </div>
+                ))}
+              </div>
+
+              <table className="hidden w-full text-left text-sm md:table">
+                <caption className="sr-only">Per-agent evaluation metrics from Round 2 reports</caption>
+                <thead className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">Agent / Stage</th>
+                    <th className="px-4 py-3 font-medium">Evaluation Metrics</th>
+                    <th className="px-4 py-3 font-medium">Dataset / Split</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border align-top">
+                  {agentEvaluations.map((row) => (
+                    <tr key={row.agent}>
+                      <td className="px-4 py-3.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold text-foreground">{row.agent}</span>
+                          <Badge variant={row.status === "measured" ? "secondary" : "outline"} className="text-[10px]">
+                            {row.status === "measured" ? "Measured" : "Deterministic"}
+                          </Badge>
+                        </div>
+                        <p className="mt-1 text-xs text-muted-foreground">{row.modelType}</p>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <p className={row.status === "measured" ? "metric-number font-semibold text-foreground" : "text-muted-foreground"}>
+                          {row.primaryMetrics}
+                        </p>
+                        <p className="mt-1 text-xs leading-5 text-muted-foreground">{row.secondaryMetrics}</p>
+                      </td>
+                      <td className="px-4 py-3.5 text-xs text-muted-foreground">{row.evaluationSplit}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-card border border-border bg-card">
+              <div className="border-b border-border bg-muted/35 px-4 py-3">
+                <p className="text-sm font-medium text-foreground">Agent 3 (ABSA) per-aspect breakdown — held-out test (n = 802)</p>
+              </div>
+              <table className="w-full text-left text-sm">
+                <caption className="sr-only">Per-aspect detection F1 and sentiment accuracy</caption>
+                <thead className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-2.5 font-medium">Aspect</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Test Support</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Detection F1</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Sentiment Acc.</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {aspectEvaluations.map((item) => (
+                    <tr key={item.aspect}>
+                      <td className="px-4 py-2.5 font-medium text-foreground">{item.aspect}</td>
+                      <td className="metric-number px-4 py-2.5 text-right text-muted-foreground">{item.support}</td>
+                      <td className="metric-number px-4 py-2.5 text-right font-semibold">{item.detectionF1.toFixed(4)}</td>
+                      <td className="metric-number px-4 py-2.5 text-right font-semibold">
+                        {item.sentimentAccuracy.toFixed(1)}% <span className="font-normal text-xs text-muted-foreground">(n={item.sentimentN})</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           <div className="mt-14 grid gap-10 md:grid-cols-2">
             <MethodSection id="uncertainty" icon={<ShieldCheck className="size-5" strokeWidth={1.5}/>} title="Honest uncertainty">
               <p>Split-conformal calibration targets 90% coverage of held-out reference labels. An interval describes empirical coverage across comparable examples, not the probability that one prediction is correct.</p>
@@ -94,12 +185,12 @@ export default function AboutPage() {
           </div>
 
           <MethodSection id="labels" icon={<Tags className="size-5" strokeWidth={1.5}/>} title="Labels and validation">
-            <p>Round 1 uses 1,059 labeled reviews across 878 products, produced by consensus of two LLM labelers. The reference annotations used for agreement were produced by Claude, an LLM, not by humans. Agreement therefore measures consistency with an LLM reference, not human validation.</p>
+            <p>Round 1 uses 1,059 labeled reviews across 878 products, and Round 2 expands to 4,000 labeled reviews across 2,705 products (2,422 train / 776 calibration / 802 held-out test). The reference annotations used for agreement were produced by Claude (an LLM), not by humans. Agreement therefore measures consistency with an LLM reference, not human validation.</p>
           </MethodSection>
 
           <section id="benchmarks" className="mt-14 scroll-mt-28 border-t border-border pt-10">
             <div className="max-w-[68ch]"><p className="eyebrow">Benchmarks</p><h2 className="section-heading mt-3">Measured, not implied.</h2><p className="mt-4 leading-7 text-muted-foreground">Every displayed value comes from completed reports. No production metric is inferred from UI behavior.</p></div>
-            {benchmarkRounds.map((round) => <div key={round.round} className="mt-8"><p className="text-sm font-medium text-muted-foreground">{round.label}</p>{round.status === "complete" ? <BenchmarkResults round={round}/> : <div className="mt-4 border-l-2 border-primary bg-muted/35 p-5"><p className="font-heading text-xl font-semibold">Evaluation in progress</p><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Round 2 has no published metrics yet. Results will appear only after the required evaluation reports are complete and accepted.</p></div>}</div>)}
+            {benchmarkRounds.map((round) => <div key={round.round} className="mt-8"><p className="text-sm font-medium text-muted-foreground">{round.label} · {round.products.toLocaleString()} products · {round.labelSource}</p><BenchmarkResults round={round}/></div>)}
           </section>
 
           <section id="limitations" className="mt-14 scroll-mt-28 border-t border-border pt-10">

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import logging
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -48,10 +48,10 @@ class SignalAgents:
     preprocessor: TextPreprocessor
     experience: ExperienceExtractor | None
     absa: ABSAModule
-    sarcasm: SarcasmDetector
     consistency: ConsistencyScorer
     quality: QualityAssessor
     domain: DomainRatingModel
+    sarcasm: SarcasmDetector = field(default_factory=SarcasmDetector)
 
 
 def extract_signals(

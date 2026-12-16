@@ -54,7 +54,6 @@ const COLUMN_WIDTHS: Record<string, string> = {
   uncertainty: "w-[110px] min-w-[110px]",
   review_count: "w-[110px] min-w-[110px]",
   aspects: "min-w-[180px]",
-  compare: "w-[90px] min-w-[90px]",
 }
 
 export function ProductRankings() {
@@ -182,17 +181,6 @@ export function ProductRankings() {
         id: "aspects",
         header: "Strongest signals",
         cell: ({ row }) => <AspectChips product={row.original} />,
-      },
-      {
-        id: "compare",
-        header: "Compare",
-        cell: ({ row }) => (
-          <Button asChild variant="ghost" size="sm" className="h-7 px-2 text-xs">
-            <Link href={`/compare?asin1=${encodeURIComponent(row.original.asin)}`}>
-              Compare
-            </Link>
-          </Button>
-        ),
       },
     ],
     [order, sort, sortBy]
