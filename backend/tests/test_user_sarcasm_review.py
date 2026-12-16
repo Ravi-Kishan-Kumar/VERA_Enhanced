@@ -27,3 +27,21 @@ def test_user_reported_sarcastic_review():
     assert "connectivity" in affected
     assert "microphone" in affected
     assert "value" in affected
+
+
+def test_genuine_flipkart_praise_not_flagged_as_sarcasm():
+    """Positive reviews with 'Worth the money', 'not waste of money', and 'love it' must NOT trigger sarcasm."""
+    detector = SarcasmDetector()
+
+    reviews = [
+        "Worth the money. Very Good product...not waste of money",
+        "Worth every penny. Very good earbuds I love it . It's battery 🔋 is amazing with bass boosted.",
+        "Best purchase ever! No lag, zero disconnects, never hurts even after 4 hours, not a waste of money.",
+    ]
+
+    for text in reviews:
+        result = detector.process(text, star_rating=5.0)
+        assert result["has_irony_or_sarcasm"] is False, f"False positive on: {text} -> {result}"
+        assert result["calibrated_score"] is None
+        assert result["defect_mentions"] == []
+        assert result["affected_aspects"] == []

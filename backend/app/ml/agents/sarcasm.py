@@ -20,31 +20,40 @@ from typing import Any, Final
 class SarcasmDetector:
     """Agent 4: Detect rhetorical irony and prevent positive score hijacking."""
 
-    SARCASTIC_MARKERS: Final[tuple[re.Pattern[str], ...]] = (
+    # Strong irony/hyperbole cues that are rarely sincere in defect-filled reviews.
+    OVERT_IRONY_MARKERS: Final[tuple[re.Pattern[str], ...]] = (
         re.compile(r"\b(?:wow,?\s+)?what\s+a\s+(?:masterpiece|gem|treat|joke|disaster)\b", re.IGNORECASE),
         re.compile(r"\bmasterpiece\b", re.IGNORECASE),
         re.compile(r"\bwork\s+of\s+art\b", re.IGNORECASE),
         re.compile(r"\boh\s+great\b", re.IGNORECASE),
         re.compile(r"\bjust\s+what\s+i\s+needed\b", re.IGNORECASE),
         re.compile(r"\bthanks\s+for\s+nothing\b", re.IGNORECASE),
-        re.compile(r"\b(?:especially|just|really)?\s*love\s+(?:how|when|that|the|it)\b", re.IGNORECASE),
-        re.compile(r"\bso\s+glad\b", re.IGNORECASE),
+        re.compile(r"\b(?:especially|really|just)\s+love\s+(?:how|when|that|the)\b", re.IGNORECASE),
+        re.compile(r"\blove\s+(?:how|when)\b", re.IGNORECASE),
         re.compile(r"\bwhat\s+a\s+joke\b", re.IGNORECASE),
         re.compile(r"\bwhat\s+a\s+treat\b", re.IGNORECASE),
         re.compile(r"\btruly\s+a\s+premium\b", re.IGNORECASE),
-        re.compile(r"\b(?:absolutely\s+)?worth\s+(?:every\s+penny|the\s+money|it)\b", re.IGNORECASE),
         re.compile(r"\bcan[\'’]?t\s+wait\s+to\s+(?:buy\s+(?:a\s+second|another)|replace|be\s+disappointed|throw|return)\b", re.IGNORECASE),
         re.compile(r"\bdisappointed\s+(?:twice|again)\b", re.IGNORECASE),
         re.compile(r"\ba\s+joy\s+to\s+use\b", re.IGNORECASE),
-        re.compile(r"\bbest\s+purchase\s+ever\b", re.IGNORECASE),
         re.compile(r"\babsolute\s+perfection\b", re.IGNORECASE),
         re.compile(r"\bwhat\s+more\s+could\s+you\s+ask\s+for\b", re.IGNORECASE),
     )
 
+    # Common praise expressions that only signal sarcasm when paired with
+    # overt irony or multiple genuine defect reports.
+    PRAISE_MARKERS: Final[tuple[re.Pattern[str], ...]] = (
+        re.compile(r"\bso\s+glad\b", re.IGNORECASE),
+        re.compile(r"\b(?:absolutely\s+)?worth\s+(?:every\s+penny|the\s+money|it)\b", re.IGNORECASE),
+        re.compile(r"\bbest\s+purchase\s+ever\b", re.IGNORECASE),
+    )
+
+    SARCASTIC_MARKERS: Final[tuple[re.Pattern[str], ...]] = OVERT_IRONY_MARKERS + PRAISE_MARKERS
+
     DEFECT_MARKERS: Final[tuple[re.Pattern[str], ...]] = (
         re.compile(r"\bwent\s+silent\b", re.IGNORECASE),
         re.compile(r"\bno\s+sound\b", re.IGNORECASE),
-        re.compile(r"\bsilent\b", re.IGNORECASE),
+        re.compile(r"\b(?:completely|dead|went|goes)\s+silent\b", re.IGNORECASE),
         re.compile(r"\bunderwater\b", re.IGNORECASE),
         re.compile(r"\bmuffled\b", re.IGNORECASE),
         re.compile(r"\bdistort(?:ed|ion)?\b", re.IGNORECASE),
@@ -67,7 +76,7 @@ class SarcasmDetector:
         re.compile(r"\bdropping\s+connection\b", re.IGNORECASE),
         re.compile(r"\bunusable\b", re.IGNORECASE),
         re.compile(r"\bwaste\s+of\s+money\b", re.IGNORECASE),
-        re.compile(r"\breturn(?:ed|ing)?\b", re.IGNORECASE),
+        re.compile(r"\b(?:had\s+to\s+return|returning\s+(?:this|these|it|them)|returned\s+(?:this|these|it|them))\b", re.IGNORECASE),
         re.compile(r"\bdisappoint(?:ed|ing|ment)\b", re.IGNORECASE),
         re.compile(r"\bterrible\b", re.IGNORECASE),
         re.compile(r"\bhorrible\b", re.IGNORECASE),
@@ -75,11 +84,13 @@ class SarcasmDetector:
         re.compile(r"\buseless\b", re.IGNORECASE),
     )
 
+    # Defect-only indicators per aspect (never bare positive/neutral nouns like
+    # "battery", "bluetooth", "mic", "worth", or "money").
     ASPECT_DEFECT_MAP: Final[dict[str, tuple[re.Pattern[str], ...]]] = {
         "sound_quality": (
             re.compile(r"\b(?:left|right|one)?\s*(?:ear\s*cup|earbud|side)?\s*went\s+silent\b", re.IGNORECASE),
             re.compile(r"\bno\s+sound\b", re.IGNORECASE),
-            re.compile(r"\bsilent\b", re.IGNORECASE),
+            re.compile(r"\b(?:completely|dead|went|goes)\s+silent\b", re.IGNORECASE),
             re.compile(r"\bstatic\b", re.IGNORECASE),
             re.compile(r"\bmuffled\b", re.IGNORECASE),
             re.compile(r"\bdistort(?:ed|ion)?\b", re.IGNORECASE),
@@ -108,9 +119,8 @@ class SarcasmDetector:
             re.compile(r"\bcut(?:s|ting)?\s+out\b", re.IGNORECASE),
             re.compile(r"\bdisconnect(?:s|ed|ing)?\b", re.IGNORECASE),
             re.compile(r"\bdropping\s+connection\b", re.IGNORECASE),
-            re.compile(r"\bbluetooth\b", re.IGNORECASE),
-            re.compile(r"\blatency\b", re.IGNORECASE),
-            re.compile(r"\blag\b", re.IGNORECASE),
+            re.compile(r"\bhigh\s+latency\b", re.IGNORECASE),
+            re.compile(r"\blag(?:gy|s|ging)?\b", re.IGNORECASE),
             re.compile(r"\bstutter(?:s|ing)?\b", re.IGNORECASE),
         ),
         "microphone": (
@@ -118,13 +128,13 @@ class SarcasmDetector:
             re.compile(r"\bcan[\'’]?t\s+hear\s+me\b", re.IGNORECASE),
             re.compile(r"\bmuffled\b", re.IGNORECASE),
             re.compile(r"\becho(?:ing)?\b", re.IGNORECASE),
-            re.compile(r"\bmic(?:rophone)?\b", re.IGNORECASE),
+            re.compile(r"\b(?:bad|poor|terrible|broken|useless)\s+mic(?:rophone)?\b", re.IGNORECASE),
         ),
         "battery_life": (
             re.compile(r"\bdie(?:s|d|ing)?\b", re.IGNORECASE),
-            re.compile(r"\bbattery\b", re.IGNORECASE),
-            re.compile(r"\bdrain\b", re.IGNORECASE),
+            re.compile(r"\bdrain(?:s|ed|ing)?\b", re.IGNORECASE),
             re.compile(r"\bwon[\'’]?t\s+charge\b", re.IGNORECASE),
+            re.compile(r"\b(?:bad|poor|terrible|weak|dead)\s+battery\b", re.IGNORECASE),
         ),
         "build_quality": (
             re.compile(r"\bbroke(?:n)?\b", re.IGNORECASE),
@@ -136,53 +146,95 @@ class SarcasmDetector:
         "value": (
             re.compile(r"\bdisappoint(?:ed|ing|ment)\b", re.IGNORECASE),
             re.compile(r"\bwaste\s+of\s+money\b", re.IGNORECASE),
-            re.compile(r"\bworth\b", re.IGNORECASE),
-            re.compile(r"\bmoney\b", re.IGNORECASE),
-            re.compile(r"\bcan[\'’]?t\s+wait\s+to\s+buy\b", re.IGNORECASE),
-            re.compile(r"\bmasterpiece\b", re.IGNORECASE),
+            re.compile(r"\boverpriced\b", re.IGNORECASE),
+            re.compile(r"\brip[-\s]?off\b", re.IGNORECASE),
         ),
     }
 
+    _CLAUSE_BREAK: Final[re.Pattern[str]] = re.compile(r"[.!?;,\n\r]")
+    _NEGATION_PREFIX: Final[re.Pattern[str]] = re.compile(
+        r"(?:^|[\s(\"'/])(?:not|no|never|neither|nor|zero|without|hardly|barely|free\s+of|"
+        r"doesn['’]?t|does\s+not|don['’]?t|do\s+not|didn['’]?t|did\s+not|"
+        r"isn['’]?t|is\s+not|aren['’]?t|are\s+not|wasn['’]?t|was\s+not|"
+        r"weren['’]?t|were\s+not|won['’]?t|will\s+not|wouldn['’]?t|can['’]?t|cannot|couldn['’]?t)"
+        r"(?:\s+(?:a|an|any|at\s+all|really|very|even|that|so|too|much|single))*\s*$",
+        re.IGNORECASE,
+    )
+    _NEGATION_SUFFIX: Final[re.Pattern[str]] = re.compile(r"^\s*[-\s]?free\b", re.IGNORECASE)
+
+    @classmethod
+    def _matches_unnegated(cls, pattern: re.Pattern[str], text: str) -> bool:
+        """Return True only if at least one occurrence of pattern is not negated."""
+        for match in pattern.finditer(text):
+            clause_start = 0
+            window_start = max(0, match.start() - 50)
+            window = text[window_start : match.start()]
+            breaks = list(cls._CLAUSE_BREAK.finditer(window))
+            if breaks:
+                clause_start = breaks[-1].end()
+            prefix = window[clause_start:]
+            suffix = text[match.end() : match.end() + 12]
+            if cls._NEGATION_PREFIX.search(prefix) or cls._NEGATION_SUFFIX.match(suffix):
+                continue
+            return True
+        return False
+
+    @staticmethod
+    def _format_pattern(pattern: re.Pattern[str]) -> str:
+        return (
+            pattern.pattern.replace(r"\b", "")
+            .replace(r"\s+", " ")
+            .replace("(?:", "")
+            .replace(")?", "")
+            .replace("(", "")
+            .replace(")", "")
+            .replace("wow,?\\s+", "")
+        )
+
     def process(self, text: str, star_rating: float | None = None) -> dict[str, Any]:
         """Detect sarcasm in review text, flag defect categories, and assess downgrade penalty."""
-        sarcasm_matches = [
-            p.pattern.replace(r"\b", "").replace(r"\s+", " ").replace("(?:", "").replace(")?", "").replace("(", "").replace(")", "").replace("wow,?\\s+", "")
-            for p in self.SARCASTIC_MARKERS
+        overt_matches = [
+            self._format_pattern(p)
+            for p in self.OVERT_IRONY_MARKERS
             if p.search(text)
         ]
-        defect_matches = [
-            p.pattern.replace(r"\b", "").replace(r"\s+", " ").replace("(?:", "").replace(")?", "").replace("(", "").replace(")", "")
-            for p in self.DEFECT_MARKERS
+        praise_matches = [
+            self._format_pattern(p)
+            for p in self.PRAISE_MARKERS
             if p.search(text)
+        ]
+        sarcasm_matches = overt_matches + praise_matches
+
+        defect_matches = [
+            self._format_pattern(p)
+            for p in self.DEFECT_MARKERS
+            if self._matches_unnegated(p, text)
         ]
 
+        n_overt = len(overt_matches)
         n_sarcastic = len(sarcasm_matches)
         n_defects = len(defect_matches)
 
-        # Check aspect-specific defect indicators
+        # Check aspect-specific defect indicators (only un-negated actual defects)
         affected_aspects: list[str] = []
         for aspect, patterns in self.ASPECT_DEFECT_MAP.items():
-            if any(p.search(text) for p in patterns):
+            if any(self._matches_unnegated(p, text) for p in patterns):
                 affected_aspects.append(aspect)
 
-        # Sarcasm condition:
-        # 1. Sarcastic marker + defect marker
-        # 2. Or high star rating (>= 4.0) with multiple severe defect mentions
-        # 3. Or hyperbole positive words ("masterpiece", "love the bluetooth") + negative outcome ("disappointed twice", "went silent")
+        # Sarcasm requires at least one real, un-negated defect contradiction:
+        # 1. Overt irony cue + >= 1 defect, OR multiple sarcasm cues + >= 1 defect, OR >= 1 cue + >= 2 defects
+        # 2. Or high star rating (>= 4.0) contradicted by multiple severe defect reports
         is_sarcastic = False
         confidence = 0.0
 
-        if n_sarcastic >= 1 and n_defects >= 1:
+        if n_defects >= 1 and (n_overt >= 1 or n_sarcastic >= 2 or n_defects >= 2):
             is_sarcastic = True
             confidence = min(0.98, 0.75 + 0.06 * (n_sarcastic + n_defects))
-        elif n_sarcastic >= 1 and len(affected_aspects) >= 2:
-            is_sarcastic = True
-            confidence = 0.88
         elif star_rating is not None and star_rating >= 4.0 and n_defects >= 2:
             is_sarcastic = True
             confidence = 0.86
 
-        # If sarcastic, the true experience score is deeply negative (1.20 - 1.45)
+        # If sarcastic, the true experience score is deeply negative (1.25 - 1.45)
         calibrated_score = 1.25 if (is_sarcastic and n_defects >= 2) else (1.45 if is_sarcastic else None)
 
         return {

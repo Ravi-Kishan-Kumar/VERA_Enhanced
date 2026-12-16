@@ -37,7 +37,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Crisp boAt Signature Bass", "Padded adaptive ear-cups", "Dual connectivity via 3.5mm AUX wire"],
         "cons": ["15h battery is modest compared to newer models", "Micro-USB charging port"],
-        "scores": {"sound": 7.2, "bass": 8.6, "battery": 7.0, "comfort": 7.8, "mic": 6.4, "anc": 5.2, "value": 9.4},
+        "scores": {"sound": 7.2, "bass": 8.6, "battery": 7.0, "comfort": 7.8, "mic": 6.4, "anc": 5.2, "connectivity": 7.2, "value": 9.3},
         "url": "https://www.amazon.in/dp/B07PR1CL3S",
         "merchant": "Amazon.in",
     },
@@ -60,7 +60,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Massive 50mm drivers move huge air for sub-bass", "True over-ear cups encase ears", "Solid braided cable included"],
         "cons": ["Slight clamping force on larger heads", "Heavier headband"],
-        "scores": {"sound": 7.5, "bass": 9.0, "battery": 7.5, "comfort": 7.6, "mic": 6.6, "anc": 5.8, "value": 9.2},
+        "scores": {"sound": 7.5, "bass": 9.0, "battery": 7.5, "comfort": 7.6, "mic": 6.6, "anc": 5.8, "connectivity": 7.3, "value": 9.1},
         "url": "https://www.amazon.in/dp/B0856HNMR7",
         "merchant": "Amazon.in",
     },
@@ -83,7 +83,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Unbeatable price under ₹1,000", "Built-in MicroSD card player and FM radio", "Very lightweight"],
         "cons": ["Plastic build quality", "9h battery life is short"],
-        "scores": {"sound": 6.5, "bass": 7.6, "battery": 6.0, "comfort": 7.0, "mic": 5.8, "anc": 4.8, "value": 9.5},
+        "scores": {"sound": 6.5, "bass": 7.6, "battery": 6.0, "comfort": 7.0, "mic": 5.8, "anc": 4.8, "connectivity": 7.8, "value": 9.5},
         "url": "https://www.amazon.in/dp/B07K8VJHQ2",
         "merchant": "Amazon.in",
     },
@@ -106,7 +106,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Massive 72-hour battery life", "Harman sound tuning with Dual EQ switch", "Folds completely flat"],
         "cons": ["On-ear design presses on ear lobes after 3+ hours", "No 3.5mm wired port"],
-        "scores": {"sound": 7.8, "bass": 8.4, "battery": 9.4, "comfort": 7.2, "mic": 6.8, "anc": 5.2, "value": 9.3},
+        "scores": {"sound": 7.8, "bass": 8.4, "battery": 9.4, "comfort": 7.2, "mic": 6.8, "anc": 5.2, "connectivity": 7.4, "value": 9.3},
         "url": "https://www.amazon.in/dp/B082VT6P5Q",
         "merchant": "Amazon.in",
     },
@@ -129,7 +129,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Warm bass reproduction", "Ergonomic comfort ear cups", "Wired & wireless dual mode"],
         "cons": ["Build feels plasticky", "Microphone picks up ambient background noise"],
-        "scores": {"sound": 7.1, "bass": 8.5, "battery": 6.8, "comfort": 7.5, "mic": 6.2, "anc": 5.0, "value": 9.0},
+        "scores": {"sound": 7.1, "bass": 8.5, "battery": 6.8, "comfort": 7.5, "mic": 6.2, "anc": 5.0, "connectivity": 8.0, "value": 9.0},
         "url": "https://www.flipkart.com/boult-audio-probass-ranger",
         "merchant": "Flipkart",
     },
@@ -156,7 +156,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Massive punchy bass for EDM/Bollywood", "Long battery life", "Affordable price"],
         "cons": ["Bulky case", "Microphone struggles in traffic", "Plastic build"],
-        "scores": {"sound": 6.8, "bass": 8.5, "battery": 8.4, "comfort": 7.0, "mic": 6.2, "anc": 5.0, "value": 9.2},
+        "scores": {"sound": 6.8, "bass": 8.5, "battery": 8.4, "comfort": 7.0, "mic": 6.2, "anc": 5.0, "connectivity": 7.9, "value": 9.2},
         "url": "https://www.amazon.in/dp/B09N3ZNHTY",
         "merchant": "Amazon.in",
     },
@@ -179,7 +179,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Unmatched 70hr battery life", "Instacharge fast charging", "Clear vocal clarity"],
         "cons": ["Average high frequency detail", "Basic touch controls"],
-        "scores": {"sound": 6.9, "bass": 7.8, "battery": 9.2, "comfort": 7.2, "mic": 6.5, "anc": 5.2, "value": 9.0},
+        "scores": {"sound": 6.9, "bass": 7.8, "battery": 9.2, "comfort": 7.2, "mic": 6.5, "anc": 5.2, "connectivity": 8.2, "value": 9.0},
         "url": "https://www.flipkart.com/noise-buds-vs102-plus",
         "merchant": "Flipkart",
     },
@@ -202,7 +202,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Ultra low gaming latency (45ms)", "Strong bass resonance", "Sleek metallic case accents"],
         "cons": ["Microphone sounds slightly muffled in wind", "Glossy finish scratches"],
-        "scores": {"sound": 7.0, "bass": 8.3, "battery": 8.8, "comfort": 7.4, "mic": 6.4, "anc": 5.4, "value": 9.1},
+        "scores": {"sound": 7.0, "bass": 8.3, "battery": 8.8, "comfort": 7.4, "mic": 6.4, "anc": 5.4, "connectivity": 9.1, "value": 9.2},
         "url": "https://www.amazon.in/dp/B0BRLZ4Q74",
         "merchant": "Amazon.in",
     },
@@ -225,7 +225,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["App support with custom EQ presets", "Google Fast Pair", "Very lightweight and ergonomic"],
         "cons": ["28h battery is lower than competitors", "No active noise cancellation"],
-        "scores": {"sound": 7.3, "bass": 8.0, "battery": 7.5, "comfort": 8.0, "mic": 6.8, "anc": 5.5, "value": 8.9},
+        "scores": {"sound": 7.3, "bass": 8.0, "battery": 7.5, "comfort": 8.2, "mic": 6.8, "anc": 5.5, "connectivity": 8.8, "value": 9.0},
         "url": "https://www.flipkart.com/realme-techlife-buds-t100",
         "merchant": "Flipkart",
     },
@@ -248,7 +248,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Best audio quality under ₹2,000", "12.4mm drivers provide full soundstage", "Dolby Atmos support"],
         "cons": ["No active noise cancellation (only ANC on Buds 2)", "Case feels lightweight"],
-        "scores": {"sound": 7.9, "bass": 8.4, "battery": 8.2, "comfort": 8.2, "mic": 7.2, "anc": 5.8, "value": 9.3},
+        "scores": {"sound": 7.9, "bass": 8.4, "battery": 8.2, "comfort": 8.4, "mic": 7.2, "anc": 5.8, "connectivity": 8.6, "value": 9.5},
         "url": "https://www.amazon.in/dp/B0C39R5Y79",
         "merchant": "Amazon.in",
     },
@@ -275,7 +275,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Featherlight 192g build with zero clamping pain", "Same V1 audio processor as flagship XM5", "Massive 50h battery"],
         "cons": ["Does not fold into a compact ball", "No included hard travel case"],
-        "scores": {"sound": 8.8, "bass": 8.4, "battery": 9.4, "comfort": 9.2, "mic": 8.5, "anc": 8.6, "value": 9.3},
+        "scores": {"sound": 8.8, "bass": 8.4, "battery": 9.4, "comfort": 9.5, "mic": 8.5, "anc": 8.6, "connectivity": 9.1, "value": 9.2},
         "url": "https://www.amazon.in/dp/B0BS1QCFHX",
         "merchant": "Amazon.in",
     },
@@ -298,7 +298,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["60-hour marathon battery", "Plush memory foam protein leather ear cups", "Hard zipper travel case included"],
         "cons": ["Headband squeaks on large head sizes", "Default sound signature is bass-heavy (needs EQ adjustment)"],
-        "scores": {"sound": 8.6, "bass": 8.8, "battery": 9.6, "comfort": 9.0, "mic": 8.1, "anc": 8.7, "value": 9.2},
+        "scores": {"sound": 8.6, "bass": 8.8, "battery": 9.6, "comfort": 9.0, "mic": 8.1, "anc": 8.7, "connectivity": 8.7, "value": 9.2},
         "url": "https://www.amazon.in/dp/B08HMWZBXC",
         "merchant": "Amazon.in",
     },
@@ -321,7 +321,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Incredible 70-hour battery life", "JBL Pure Bass sound tuning", "Lightweight foldable design"],
         "cons": ["Ear-cups are slightly compact for very large ears", "App features are basic"],
-        "scores": {"sound": 8.4, "bass": 8.7, "battery": 9.7, "comfort": 8.5, "mic": 8.0, "anc": 8.2, "value": 9.1},
+        "scores": {"sound": 8.4, "bass": 8.7, "battery": 9.7, "comfort": 8.5, "mic": 8.0, "anc": 8.2, "connectivity": 9.2, "value": 9.1},
         "url": "https://www.amazon.in/dp/B0C8V2Y3M9",
         "merchant": "Amazon.in",
     },
@@ -344,7 +344,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Supreme vocal and instrument clarity with Sony DSEE", "50-hour battery with 3-minute quick charge", "Seamless multi-device switching"],
         "cons": ["On-ear design (sits on ear, not around)", "No 3.5mm wired port"],
-        "scores": {"sound": 8.5, "bass": 8.0, "battery": 9.4, "comfort": 8.3, "mic": 8.4, "anc": 6.0, "value": 9.2},
+        "scores": {"sound": 8.5, "bass": 8.0, "battery": 9.4, "comfort": 8.4, "mic": 8.4, "anc": 6.0, "connectivity": 9.0, "value": 9.3},
         "url": "https://www.amazon.in/dp/B0BS1PRC4L",
         "merchant": "Amazon.in",
     },
@@ -367,7 +367,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Legendary M-Series flat studio sound response", "60-hour marathon battery", "Detachable audio cable included"],
         "cons": ["No active noise cancellation (pure studio acoustic seal)", "Non-folding earcups"],
-        "scores": {"sound": 9.2, "bass": 8.5, "battery": 9.6, "comfort": 8.7, "mic": 8.0, "anc": 6.8, "value": 9.0},
+        "scores": {"sound": 9.2, "bass": 8.5, "battery": 9.6, "comfort": 8.7, "mic": 8.0, "anc": 6.8, "connectivity": 8.5, "value": 8.8},
         "url": "https://www.amazon.in/dp/B09V7N4W1K",
         "merchant": "Amazon.in",
     },
@@ -390,7 +390,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Best hybrid ANC under ₹4,000", "40h ANC playtime with fast 5-min charge", "22 preset EQ modes in Soundcore app"],
         "cons": ["Plastic hinge feel compared to Q30", "No carry case included"],
-        "scores": {"sound": 8.3, "bass": 8.7, "battery": 9.3, "comfort": 8.6, "mic": 7.9, "anc": 8.4, "value": 9.5},
+        "scores": {"sound": 8.3, "bass": 8.7, "battery": 9.3, "comfort": 8.8, "mic": 7.9, "anc": 8.4, "connectivity": 8.8, "value": 9.6},
         "url": "https://www.amazon.in/dp/B0C3HCD34R",
         "merchant": "Amazon.in",
     },
@@ -413,7 +413,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["100-hour massive playback under ₹3,000", "Hybrid ANC blocks engine & fan hum", "Punchy bass signature"],
         "cons": ["Bulky earcups on smaller heads", "ENx mic can sound hollow outdoors"],
-        "scores": {"sound": 7.9, "bass": 8.9, "battery": 9.7, "comfort": 8.0, "mic": 7.4, "anc": 7.8, "value": 9.2},
+        "scores": {"sound": 7.9, "bass": 8.9, "battery": 9.7, "comfort": 8.0, "mic": 7.4, "anc": 7.8, "connectivity": 8.3, "value": 9.2},
         "url": "https://www.amazon.in/dp/B0BYJ6H69G",
         "merchant": "Amazon.in",
     },
@@ -440,7 +440,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Strong 46dB ANC under ₹3,000", "Dual-device multipoint connectivity", "10 hours per charge"],
         "cons": ["Glossy case attracts fingerprints", "No wireless charging"],
-        "scores": {"sound": 8.2, "bass": 8.4, "battery": 8.9, "comfort": 8.4, "mic": 8.0, "anc": 8.5, "value": 9.4},
+        "scores": {"sound": 8.2, "bass": 8.4, "battery": 8.9, "comfort": 8.5, "mic": 8.0, "anc": 8.5, "connectivity": 9.0, "value": 9.4},
         "url": "https://www.amazon.in/dp/B0CTHQ38Y8",
         "merchant": "Amazon.in",
     },
@@ -463,7 +463,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["49dB flagship-grade ANC around ₹3,300", "Deep BassWave 2.0 tuning", "IP55 dust and sweat resistance"],
         "cons": ["No LHDC/LDAC high-res codec", "Pebble case is slightly slippery"],
-        "scores": {"sound": 8.4, "bass": 8.8, "battery": 9.0, "comfort": 8.6, "mic": 8.2, "anc": 8.8, "value": 9.5},
+        "scores": {"sound": 8.4, "bass": 8.8, "battery": 9.0, "comfort": 8.8, "mic": 8.2, "anc": 8.8, "connectivity": 9.3, "value": 9.5},
         "url": "https://www.amazon.in/dp/B0D7VKC7J2",
         "merchant": "Amazon.in",
     },
@@ -486,7 +486,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Exceptional dual-driver audio clarity", "49dB flagship-grade ANC", "Dual-device connection (multipoint)"],
         "cons": ["LHDC codec requires compatible smartphone (OnePlus/Xiaomi)", "Glossy stem shows fingerprints"],
-        "scores": {"sound": 8.9, "bass": 8.7, "battery": 8.6, "comfort": 8.8, "mic": 8.4, "anc": 8.7, "value": 9.5},
+        "scores": {"sound": 8.9, "bass": 8.7, "battery": 8.6, "comfort": 9.0, "mic": 8.4, "anc": 8.7, "connectivity": 9.4, "value": 9.5},
         "url": "https://www.amazon.in/dp/B0CQ244H8L",
         "merchant": "Amazon.in",
     },
@@ -509,7 +509,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["LDAC Hi-Res support works on all Android phones", "50dB deep noise cancellation", "3D spatial sound"],
         "cons": ["Battery life drops to 22h with LDAC + ANC on", "Bass needs slight EQ tuning"],
-        "scores": {"sound": 8.8, "bass": 8.6, "battery": 8.3, "comfort": 8.5, "mic": 8.2, "anc": 8.8, "value": 9.4},
+        "scores": {"sound": 8.8, "bass": 8.6, "battery": 8.3, "comfort": 8.6, "mic": 8.2, "anc": 8.8, "connectivity": 9.3, "value": 9.4},
         "url": "https://www.flipkart.com/realme-buds-air-6-pro",
         "merchant": "Flipkart",
     },
@@ -532,7 +532,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Class-leading 10-hour continuous playback per charge", "6 beamforming mics for crystal calls", "Wireless charging case"],
         "cons": ["No LDAC or aptX support", "App can be resource heavy"],
-        "scores": {"sound": 8.7, "bass": 8.5, "battery": 9.0, "comfort": 8.6, "mic": 8.8, "anc": 8.4, "value": 8.8},
+        "scores": {"sound": 8.7, "bass": 8.5, "battery": 9.0, "comfort": 8.7, "mic": 8.8, "anc": 8.4, "connectivity": 8.9, "value": 8.6},
         "url": "https://www.amazon.in/dp/B0B51CGZ6Q",
         "merchant": "Amazon.in",
     },
@@ -555,7 +555,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Iconic transparent design", "Punchy energetic bass with Bass Enhance algorithm", "Hi-Res LDAC support"],
         "cons": ["Compact pill case can scratch easily", "Microphone in windy conditions is average"],
-        "scores": {"sound": 8.8, "bass": 8.8, "battery": 8.8, "comfort": 8.9, "mic": 8.2, "anc": 8.7, "value": 9.2},
+        "scores": {"sound": 8.8, "bass": 8.8, "battery": 8.8, "comfort": 9.1, "mic": 8.2, "anc": 8.7, "connectivity": 9.3, "value": 9.1},
         "url": "https://www.flipkart.com/nothing-ear-a",
         "merchant": "Flipkart",
     },
@@ -582,7 +582,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Industry-leading active noise cancellation", "Crystal clear 4-mic beamforming with AI DNN voice", "Ultra-comfortable soft-fit leather"],
         "cons": ["Ear cups no longer fold inward", "Premium price tag"],
-        "scores": {"sound": 9.6, "bass": 9.4, "battery": 9.2, "comfort": 9.5, "mic": 9.3, "anc": 9.9, "value": 8.9},
+        "scores": {"sound": 9.6, "bass": 9.4, "battery": 9.2, "comfort": 9.4, "mic": 9.3, "anc": 9.9, "connectivity": 9.2, "value": 6.8},
         "url": "https://www.amazon.in/dp/B09XS7JWHH",
         "merchant": "Amazon.in",
     },
@@ -605,7 +605,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Folds inward into a compact travel case", "Warm immersive bass with 40mm drivers", "Speak-to-chat & wear detection"],
         "cons": ["Microphone clarity is not as sharp as XM5", "Older Bluetooth 5.0"],
-        "scores": {"sound": 9.4, "bass": 9.5, "battery": 9.1, "comfort": 9.4, "mic": 8.8, "anc": 9.7, "value": 9.2},
+        "scores": {"sound": 9.4, "bass": 9.5, "battery": 9.1, "comfort": 9.3, "mic": 8.8, "anc": 9.7, "connectivity": 8.6, "value": 7.6},
         "url": "https://www.amazon.in/dp/B0863TXGM3",
         "merchant": "Amazon.in",
     },
@@ -628,7 +628,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Legendary cloud-like all-day comfort", "Folds completely flat for travel", "Physical tactile buttons (no accidental touch swipes)"],
         "cons": ["Cannot turn off ANC completely (always in Quiet or Aware mode)", "No LDAC codec"],
-        "scores": {"sound": 9.2, "bass": 8.9, "battery": 8.5, "comfort": 9.8, "mic": 9.0, "anc": 9.6, "value": 8.7},
+        "scores": {"sound": 9.2, "bass": 8.9, "battery": 8.5, "comfort": 9.7, "mic": 9.0, "anc": 9.6, "connectivity": 8.2, "value": 7.2},
         "url": "https://www.amazon.in/dp/B098FKXT8L",
         "merchant": "Amazon.in",
     },
@@ -651,7 +651,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Industry-leading 60-hour battery life with ANC", "Audiophile sound quality with deep dynamic bass", "aptX Adaptive low-latency support"],
         "cons": ["Less aggressive ANC than Sony XM5 or Bose", "Touch panel can be sensitive"],
-        "scores": {"sound": 9.8, "bass": 9.6, "battery": 10.0, "comfort": 9.3, "mic": 8.8, "anc": 9.2, "value": 9.1},
+        "scores": {"sound": 9.8, "bass": 9.6, "battery": 10.0, "comfort": 9.2, "mic": 8.8, "anc": 9.2, "connectivity": 9.2, "value": 7.1},
         "url": "https://www.amazon.in/dp/B0B6GHW1SX",
         "merchant": "Amazon.in",
     },
@@ -674,7 +674,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Groundbreaking Bose Immersive Audio spatial sound", "Supreme noise cancellation", "Luxurious build with aluminum yokes"],
         "cons": ["High price tag", "Battery drops with spatial audio enabled"],
-        "scores": {"sound": 9.5, "bass": 9.3, "battery": 8.5, "comfort": 9.7, "mic": 9.1, "anc": 9.9, "value": 8.6},
+        "scores": {"sound": 9.5, "bass": 9.3, "battery": 8.5, "comfort": 9.7, "mic": 9.1, "anc": 9.9, "connectivity": 9.3, "value": 6.4},
         "url": "https://www.amazon.in/dp/B0CCZ26B5V",
         "merchant": "Amazon.in",
     },
@@ -701,7 +701,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Magic ecosystem integration with iPhone/Mac", "Unmatched Transparency Mode & Conversation Awareness", "Personalized Spatial Audio with dynamic head tracking"],
         "cons": ["Full feature set exclusive to Apple devices", "Case easily scuffs without a protective sleeve"],
-        "scores": {"sound": 9.4, "bass": 9.0, "battery": 8.0, "comfort": 9.4, "mic": 9.2, "anc": 9.7, "value": 8.8},
+        "scores": {"sound": 9.4, "bass": 9.0, "battery": 8.0, "comfort": 9.4, "mic": 9.2, "anc": 9.7, "connectivity": 9.1, "value": 7.2},
         "url": "https://www.amazon.in/dp/B0CHWRXH8B",
         "merchant": "Amazon.in",
     },
@@ -724,7 +724,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Best noise cancellation ever put into earbuds", "LDAC audiophile fidelity", "Polyurethane foam tips provide deep acoustic seal"],
         "cons": ["Foam tips require replacement after 6–9 months", "Glossy finish on sides"],
-        "scores": {"sound": 9.5, "bass": 9.3, "battery": 8.5, "comfort": 8.8, "mic": 8.9, "anc": 9.8, "value": 8.7},
+        "scores": {"sound": 9.5, "bass": 9.3, "battery": 8.5, "comfort": 8.8, "mic": 8.9, "anc": 9.8, "connectivity": 9.4, "value": 7.0},
         "url": "https://www.amazon.in/dp/B0CCZ3FNDP",
         "merchant": "Amazon.in",
     },
@@ -747,7 +747,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Highest noise cancellation attenuation of any TWS earbud", "Bose Immersive Spatial Audio", "Stability bands prevent falling out"],
         "cons": ["Case is slightly bulkier than AirPods Pro", "No wireless charging out of the box (requires accessory cover)"],
-        "scores": {"sound": 9.4, "bass": 9.3, "battery": 8.0, "comfort": 9.1, "mic": 8.9, "anc": 9.9, "value": 8.6},
+        "scores": {"sound": 9.4, "bass": 9.3, "battery": 8.0, "comfort": 9.1, "mic": 8.9, "anc": 9.9, "connectivity": 9.2, "value": 6.7},
         "url": "https://www.amazon.in/dp/B0CCZ1L2L3",
         "merchant": "Amazon.in",
     },
@@ -770,7 +770,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Signature Sennheiser audiophile clarity under ₹12,000", "50-hour ANC battery life", "aptX HD wireless fidelity"],
         "cons": ["Clamping force feels snug initially", "No 3.5mm analog audio jack"],
-        "scores": {"sound": 9.2, "bass": 8.7, "battery": 9.6, "comfort": 8.5, "mic": 8.4, "anc": 8.8, "value": 9.3},
+        "scores": {"sound": 9.2, "bass": 8.7, "battery": 9.6, "comfort": 8.6, "mic": 8.4, "anc": 8.8, "connectivity": 9.1, "value": 8.6},
         "url": "https://www.amazon.in/dp/B0CHFWY2Z4",
         "merchant": "Amazon.in",
     },
@@ -793,7 +793,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Dedicated ULT button for club-grade deep sub-bass", "XM5-derived V1 ANC processor", "Foldable design with hard case"],
         "cons": ["Bass modes can overpower vocals unless toggled off", "Warm earcups in summer"],
-        "scores": {"sound": 9.0, "bass": 9.8, "battery": 9.2, "comfort": 9.1, "mic": 8.6, "anc": 9.2, "value": 9.0},
+        "scores": {"sound": 9.0, "bass": 9.8, "battery": 9.2, "comfort": 9.1, "mic": 8.6, "anc": 9.2, "connectivity": 9.2, "value": 7.9},
         "url": "https://www.amazon.in/dp/B0CY6L3Q8Y",
         "merchant": "Amazon.in",
     },
@@ -816,7 +816,7 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["Featherlight comfortable fit for small ears", "Natural Sony vocal balance", "IPX4 splash resistance"],
         "cons": ["Case provides only 1 extra charge", "No LDAC support"],
-        "scores": {"sound": 8.7, "bass": 8.3, "battery": 7.6, "comfort": 9.3, "mic": 8.4, "anc": 8.6, "value": 8.8},
+        "scores": {"sound": 8.7, "bass": 8.3, "battery": 7.6, "comfort": 9.4, "mic": 8.4, "anc": 8.6, "connectivity": 8.9, "value": 8.4},
         "url": "https://www.amazon.in/dp/B0BX24B4X8",
         "merchant": "Amazon.in",
     },
@@ -839,41 +839,61 @@ INDIAN_AUDIO_CATALOG: list[dict[str, Any]] = [
         },
         "pros": ["AKG-tuned coaxial dual drivers with crisp studio balance", "Compact matte ergonomic fit + IPX7 waterproof", "360 Audio head tracking"],
         "cons": ["24-bit SSC codec requires Samsung Galaxy phone", "5h ANC battery per charge"],
-        "scores": {"sound": 9.2, "bass": 8.7, "battery": 8.0, "comfort": 9.1, "mic": 8.6, "anc": 8.9, "value": 9.1},
+        "scores": {"sound": 9.2, "bass": 8.7, "battery": 8.0, "comfort": 9.2, "mic": 8.6, "anc": 8.9, "connectivity": 9.1, "value": 8.3},
         "url": "https://www.amazon.in/dp/B0B8YNW9P4",
         "merchant": "Amazon.in",
     },
 ]
 
 
+PRIORITY_WEIGHTS: dict[int, float] = {
+    1: 0.05,
+    2: 0.40,
+    3: 1.20,
+    4: 3.00,
+    5: 6.00,
+}
+
+ASPECT_MAP: dict[str, str] = {
+    "sound_quality": "sound",
+    "noise_cancellation": "anc",
+    "bass": "bass",
+    "battery_life": "battery",
+    "comfort": "comfort",
+    "microphone": "mic",
+    "connectivity": "connectivity",
+    "value": "value",
+}
+
+
+def _priority_weight(raw: int | float) -> float:
+    level = max(1, min(5, int(round(raw))))
+    return PRIORITY_WEIGHTS[level]
+
+
 def _match_interest_score(item: dict[str, Any], interests: dict[str, int]) -> float:
-    """Calculate personalized compatibility score (0-100%) based on user aspect weights."""
+    """Calculate personalized compatibility score (0-100%) using non-linear priority weights."""
     scores = item.get("scores", {})
-    weights_sum = 0
+    weights_sum = 0.0
     weighted_acc = 0.0
+    critical_penalty = 0.0
 
-    aspect_map = {
-        "sound_quality": "sound",
-        "bass": "bass",
-        "battery_life": "battery",
-        "comfort": "comfort",
-        "microphone": "mic",
-        "noise_cancellation": "anc",
-        "value": "value",
-    }
+    for user_key, score_key in ASPECT_MAP.items():
+        raw_w = interests.get(user_key, 3)
+        w = _priority_weight(raw_w)
+        weights_sum += w
+        val = float(scores.get(score_key, 7.5))  # 1-10
+        weighted_acc += (val * 10.0) * w
+        if raw_w >= 4 and val < 6.5:
+            critical_penalty += (6.5 - val) * (2.2 if raw_w >= 5 else 1.0)
 
-    for user_key, score_key in aspect_map.items():
-        weight = interests.get(user_key, 3)
-        weights_sum += weight
-        val = scores.get(score_key, 7.5)  # 1-10
-        weighted_acc += (val * 10) * weight
-
-    if weights_sum == 0:
-        return 85.0
-    return round(weighted_acc / weights_sum, 1)
+    if weights_sum <= 0:
+        return 80.0
+    raw_score = (weighted_acc / weights_sum) - critical_penalty
+    return round(max(10.0, min(99.0, raw_score)), 1)
 
 
-def search_live_ddg(query: str, max_results: int = 5) -> list[dict[str, str]]:
+def search_live_ddg(query: str, max_results: int = 8) -> list[dict[str, str]]:
     """Query DuckDuckGo for live results in India."""
     try:
         from ddgs import DDGS
@@ -890,46 +910,379 @@ def search_live_ddg(query: str, max_results: int = 5) -> list[dict[str, str]]:
             return []
 
 
-def _generate_match_reason(item: dict[str, Any], query_text: str | None, interests: dict[str, int]) -> str:
-    """Generate a helpful, specific explanation of why this product fits the user."""
-    name = item["name"]
-    category = item["category"]
-    price_str = item["price_str"]
-    pros = item.get("pros", [])
-    specs = item.get("specs", {})
+def _parse_rupee_token(num_str: str, has_k: bool) -> float | None:
+    try:
+        val = float(num_str.replace(",", ""))
+        if has_k:
+            val *= 1000.0
+        return val if val > 0 else None
+    except ValueError:
+        return None
 
+
+def _parse_query_constraints(query_text: str | None) -> dict[str, Any]:
+    """Extract implicit category, budget bounds, and acoustic concepts from free-text query."""
+    out: dict[str, Any] = {
+        "category": None,
+        "min_price": None,
+        "max_price": None,
+        "concepts": [],
+    }
+    if not query_text or not query_text.strip():
+        return out
+
+    q = query_text.lower()
+
+    # 1. Category detection
+    hp_hit = any(w in q for w in ["headphone", "headphones", "over-ear", "over ear", "on-ear", "on ear", "headset"])
+    eb_hit = any(w in q for w in ["earbud", "earbuds", "tws", "buds", "in-ear", "in ear", "earphone", "earphones", "airpods", "iem"])
+    if hp_hit and not eb_hit:
+        out["category"] = "headphones"
+    elif eb_hit and not hp_hit:
+        out["category"] = "earbuds"
+
+    # 2. Budget extraction (supports ₹8,000, Rs 3000, 8k, 2.5k, between X and Y)
+    between_m = re.search(
+        r"(?:between|from)\s+(?:rs\.?|inr|₹)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(k)?\s+(?:and|to|-)\s+(?:rs\.?|inr|₹)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(k)?",
+        q,
+    )
+    if between_m:
+        v1 = _parse_rupee_token(between_m.group(1), bool(between_m.group(2)))
+        v2 = _parse_rupee_token(between_m.group(3), bool(between_m.group(4)))
+        if v1 is not None and v2 is not None:
+            out["min_price"] = min(v1, v2)
+            out["max_price"] = max(v1, v2)
+    else:
+        under_m = re.search(
+            r"(?:under|below|within|upto|up to|max|less than|<)\s*(?:rs\.?|inr|₹)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(k)?",
+            q,
+        )
+        if under_m:
+            out["max_price"] = _parse_rupee_token(under_m.group(1), bool(under_m.group(2)))
+        over_m = re.search(
+            r"(?:above|over|min|minimum|at least|more than|>)\s*(?:rs\.?|inr|₹)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(k)?",
+            q,
+        )
+        if over_m:
+            out["min_price"] = _parse_rupee_token(over_m.group(1), bool(over_m.group(2)))
+
+    # 3. Domain concepts
+    concept_patterns: list[tuple[str, tuple[str, ...]]] = [
+        ("mic", ("mic", "microphone", "calling", "calls", "call", "zoom", "teams", "office", "meeting", "voice")),
+        ("bass", ("bass", "punchy", "thump", "heavy", "subwoofer", "edm", "bollywood", "deep")),
+        ("anc", ("anc", "noise", "cancel", "cancelling", "canceling", "quiet", "commute", "train", "flight", "travel")),
+        ("battery", ("battery", "playtime", "endurance", "hours", "long lasting", "marathon")),
+        ("comfort", ("comfort", "comfortable", "soft", "light", "lightweight", "long wear", "glasses", "ergonomic")),
+        ("connectivity", ("bluetooth", "latency", "low latency", "gaming", "multipoint", "dual", "wireless", "fast pair", "lag")),
+        ("sound", ("audiophile", "studio", "soundstage", "clarity", "vocal", "lossless", "hi-res", "hires", "ldac", "aptx", "lhdc", "neutral")),
+        ("gym", ("gym", "workout", "running", "sweat", "waterproof", "ipx", "ip55", "fitness", "sports")),
+        ("value", ("value", "budget", "affordable", "cheap", "worth", "bang for buck")),
+    ]
+    for concept, kws in concept_patterns:
+        if any(kw in q for kw in kws):
+            out["concepts"].append(concept)
+
+    return out
+
+
+def _reason_for_dimension(dim: str, item: dict[str, Any]) -> str:
+    specs = item.get("specs", {})
+    if dim == "sound_quality":
+        return f"Acoustic clarity ({specs.get('driver', 'dynamic drivers')})"
+    if dim == "noise_cancellation":
+        return f"Noise cancellation ({specs.get('anc', 'ANC')})"
+    if dim == "bass":
+        return f"Deep bass response ({specs.get('driver', 'tuned bass drivers')})"
+    if dim == "battery_life":
+        return f"Endurance battery ({specs.get('battery', 'extended playtime')})"
+    if dim == "comfort":
+        return f"Comfort & long wear ({specs.get('weight', 'ergonomic build')})"
+    if dim == "microphone":
+        return "Clear microphone & calling isolation"
+    if dim == "connectivity":
+        bt = specs.get("bluetooth", "Bluetooth")
+        codecs = specs.get("codecs", "AAC/SBC")
+        return f"Wireless & low latency ({bt}, {codecs})"
+    if dim == "value":
+        return "High value-for-money"
+    return "Balanced audio performance"
+
+
+def _generate_match_reason(item: dict[str, Any], query_text: str | None, interests: dict[str, int]) -> str:
+    """Generate a specific explanation aligned strictly with the user's query & highest-weighted priorities."""
+    price_str = item["price_str"]
+    specs = item.get("specs", {})
+    scores = item.get("scores", {})
     reasons: list[str] = []
 
-    # Query text specific matches
-    if query_text:
-        q_lower = query_text.lower()
-        if any(w in q_lower for w in ["mic", "calling", "calls", "zoom", "teams", "office"]):
-            reasons.append(f"Clear vocal mic ({specs.get('anc', 'ENC noise reduction')})")
-        if any(w in q_lower for w in ["bass", "punchy", "thump", "heavy", "subwoofer"]):
-            reasons.append(f"Punchy {specs.get('driver', 'bass drivers')}")
-        if any(w in q_lower for w in ["battery", "travel", "flight", "hours"]):
-            reasons.append(f"High endurance battery ({specs.get('battery', 'extended playtime')})")
-        if any(w in q_lower for w in ["anc", "noise", "quiet", "cancel"]):
-            reasons.append(f"Strong noise cancellation ({specs.get('anc', 'Active ANC')})")
-        if any(w in q_lower for w in ["comfort", "soft", "light", "gym", "workout"]):
-            reasons.append(f"Ergonomic fit ({specs.get('weight', 'lightweight build')})")
+    # 1. Explicit query concept matches first
+    parsed = _parse_query_constraints(query_text)
+    concept_to_dim = {
+        "mic": "microphone",
+        "bass": "bass",
+        "anc": "noise_cancellation",
+        "battery": "battery_life",
+        "comfort": "comfort",
+        "connectivity": "connectivity",
+        "sound": "sound_quality",
+        "value": "value",
+    }
+    for concept in parsed["concepts"]:
+        if concept == "gym":
+            reasons.append(f"Sweat-resistant ergonomic fit ({specs.get('weight', 'secure build')})")
+        elif concept in concept_to_dim:
+            reasons.append(_reason_for_dimension(concept_to_dim[concept], item))
 
-    # High interest slider matches
+    # 2. Highest-weighted user priority dimensions (ranks ties by the product's actual strength)
+    ranked_dims = sorted(
+        ((k, interests.get(k, 3)) for k in ASPECT_MAP),
+        key=lambda x: (-x[1], -float(scores.get(ASPECT_MAP[x[0]], 7.0))),
+    )
+    for dim, weight in ranked_dims:
+        if len(reasons) >= 2:
+            break
+        if weight >= 4 or not reasons:
+            phrase = _reason_for_dimension(dim, item)
+            if phrase not in reasons:
+                reasons.append(phrase)
+
     if not reasons:
-        sorted_interests = sorted(interests.items(), key=lambda x: x[1], reverse=True)
-        top_interest = sorted_interests[0][0] if sorted_interests else "value"
-        if top_interest == "sound_quality":
-            reasons.append(f"Acoustic clarity powered by {specs.get('driver', 'dynamic drivers')}")
-        elif top_interest == "noise_cancellation":
-            reasons.append(f"Superior noise cancellation ({specs.get('anc', 'ANC')})")
-        elif top_interest == "battery_life":
-            reasons.append(f"Long-lasting {specs.get('battery', 'playtime')}")
-        elif top_interest == "microphone":
-            reasons.append("Tuned microphone isolation for calls")
-        else:
-            reasons.append(pros[0] if pros else "Top-rated price-to-performance ratio")
+        reasons.append("Balanced overall acoustics")
 
     return f"Recommended for: {', '.join(reasons[:2])} at {price_str}."
+
+
+def _merchant_from_url(url: str) -> str:
+    u = url.lower()
+    if "amazon.in" in u:
+        return "Amazon.in"
+    if "flipkart.com" in u:
+        return "Flipkart"
+    if "croma.com" in u:
+        return "Croma"
+    if "headphonezone" in u:
+        return "Headphone Zone"
+    if "reliancedigital" in u:
+        return "Reliance Digital"
+    if "boat-lifestyle" in u:
+        return "boAt Official"
+    if "oneplus.in" in u:
+        return "OnePlus.in"
+    if "sony.co.in" in u:
+        return "Sony India"
+    return "Online Store"
+
+
+def _infer_scores_from_text(text: str, price_inr: int, category: str) -> dict[str, float]:
+    t = text.lower()
+    base_val = 9.2 if price_inr < 2500 else 8.7 if price_inr <= 8000 else 7.4
+    return {
+        "sound": 8.6 if any(k in t for k in ("ldac", "aptx", "hi-res", "hires", "dual driver", "audiophile", "studio")) else 7.8,
+        "bass": 8.7 if any(k in t for k in ("bass", "sub-bass", "boom", "extra bass", "punchy")) else 7.8,
+        "battery": 8.9 if any(k in t for k in ("40h", "50h", "60h", "70h", "100h", "hour", "hours", "hrs")) else 7.8,
+        "comfort": 8.7 if any(k in t for k in ("lightweight", "comfort", "ergonomic", "memory foam", "soft", "ipx", "ip55")) else 7.8,
+        "mic": 8.4 if any(k in t for k in ("enc", "quad mic", "6 mic", "clear call", "beamforming", "ai call")) else 7.5,
+        "anc": 8.8 if any(k in t for k in ("anc", "active noise", "hybrid noise", "49db", "50db", "46db", "noise cancelling")) else 5.8,
+        "connectivity": 9.0 if any(k in t for k in ("5.3", "5.4", "multipoint", "dual", "low latency", "45ms", "ldac", "aptx", "fast pair")) else 7.9,
+        "value": base_val,
+    }
+
+
+def _clean_ddg_product_name(title: str) -> str:
+    # Strip trailing retailer/review tags
+    cleaned = re.split(r"\s+[|\-–:]\s+(?:Amazon\.in|Flipkart|Croma|Headphone Zone|Buy|Price|Review|Specs).*$", title, flags=re.I)[0]
+    cleaned = re.sub(r"\s*\((?:Black|White|Blue|Green|Silver|Grey|Gray|Red|Pink|Beige)[^)]*\)\s*$", "", cleaned, flags=re.I)
+    return cleaned.strip()[:85]
+
+
+def _is_listicle_title(title: str) -> bool:
+    t = title.lower()
+    return bool(re.match(r"^(?:top\s*\d+|best\s+\w+|\d+\s+best|how\s+to|buying\s+guide)", t))
+
+
+def _parse_ddg_results(
+    raw_results: list[dict[str, str]],
+    target_category: str,
+    min_price: float | None,
+    max_price: float | None,
+    price_bracket: str,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, str]]]:
+    """Convert raw DuckDuckGo hits into catalog enrichments and newly discovered web products."""
+    catalog_updates: dict[str, dict[str, str]] = {}
+    web_products: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+
+    for hit in raw_results:
+        title = (hit.get("title") or "").strip()
+        body = (hit.get("body") or "").strip()
+        href = (hit.get("href") or "").strip()
+        if not title or not href:
+            continue
+
+        combined = f"{title} {body}"
+        combined_lower = combined.lower()
+
+        # Check if this live result matches a known catalog product (brand + distinctive model tokens)
+        matched_cat = None
+        generic_tokens = {"wireless", "earbuds", "headphones", "with", "over", "ear", "anc", "tws", "buds", "pro", "air", "plus", "noise", "cancelling", "active", "audio", "bass"}
+        for cat_item in INDIAN_AUDIO_CATALOG:
+            brand_tok = cat_item.get("brand", "").lower()
+            if brand_tok and not re.search(rf"\b{re.escape(brand_tok)}\b", combined_lower):
+                continue
+            c_tokens = [w for w in re.findall(r"[a-z0-9]+", cat_item["name"].lower()) if w not in generic_tokens and w != brand_tok]
+            if not c_tokens:
+                continue
+            if all(re.search(rf"\b{re.escape(w)}\b", combined_lower) for w in c_tokens):
+                matched_cat = cat_item
+                break
+
+        if matched_cat is not None:
+            catalog_updates.setdefault(matched_cat["name"], {"url": href, "merchant": _merchant_from_url(href), "snippet": body[:160]})
+            continue
+
+        if _is_listicle_title(title):
+            continue
+
+        # Must extract a valid Indian price to participate in budget-aware filtering
+        price_m = re.search(r"(?:₹|Rs\.?|INR)\s*([\d,]{3,7})", combined)
+        if not price_m:
+            continue
+        try:
+            price_inr = int(price_m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        if price_inr < 399 or price_inr > 100000:
+            continue
+
+        # Infer category from title/body
+        is_hp = any(w in combined_lower for w in ["headphone", "over-ear", "over ear", "on-ear", "headset", "wh-"])
+        is_eb = any(w in combined_lower for w in ["earbud", "tws", "buds", "in-ear", "airdopes", "airpods", "earphone"])
+        if is_hp and not is_eb:
+            cat = "headphones"
+        elif is_eb and not is_hp:
+            cat = "earbuds"
+        elif target_category in ("earbuds", "headphones"):
+            cat = target_category
+        else:
+            cat = "headphones" if "head" in title.lower() else "earbuds"
+
+        if target_category in ("earbuds", "headphones") and cat != target_category:
+            continue
+
+        # Enforce budget constraints on newly discovered internet products
+        if min_price is not None and price_inr < min_price:
+            continue
+        if max_price is not None and price_inr > max_price:
+            continue
+        if min_price is None and max_price is None and price_bracket in ("budget", "mid", "premium"):
+            br = "budget" if price_inr < 2500 else "mid" if price_inr <= 8000 else "premium"
+            if br != price_bracket:
+                continue
+
+        clean_name = _clean_ddg_product_name(title)
+        norm_key = re.sub(r"[^a-z0-9]", "", clean_name.lower())
+        if len(clean_name) < 6 or norm_key in seen_names:
+            continue
+        seen_names.add(norm_key)
+
+        brand_guess = clean_name.split()[0].capitalize()
+        bracket = "budget" if price_inr < 2500 else "mid" if price_inr <= 8000 else "premium"
+        bt_m = re.search(r"bluetooth\s*v?(\d\.\d)", combined_lower)
+        bt_str = f"v{bt_m.group(1)}" if bt_m else "v5.3 Wireless"
+        if "multipoint" in combined_lower or "dual" in combined_lower:
+            bt_str += " with Multipoint"
+        bat_m = re.search(r"(\d{1,3})\s*(?:h|hr|hrs|hours)\b", combined_lower)
+        bat_str = f"{bat_m.group(1)} Hours Playtime" if bat_m else ("35 Hours Playtime" if cat == "headphones" else "30 Hours with Case")
+
+        web_products.append({
+            "name": clean_name,
+            "brand": brand_guess,
+            "category": cat,
+            "price_inr": price_inr,
+            "price_str": f"₹{price_inr:,}",
+            "rating": 4.2,
+            "reviews_count": "Live Web",
+            "price_bracket": bracket,
+            "specs": {
+                "driver": "40mm Dynamic Driver" if cat == "headphones" else "11mm Dynamic Driver",
+                "battery": bat_str,
+                "anc": "Active Noise Cancellation" if "anc" in combined_lower or "noise cancel" in combined_lower else "Passive / ENC Call Isolation",
+                "bluetooth": bt_str,
+                "codecs": "LDAC, AAC, SBC" if "ldac" in combined_lower else ("aptX, AAC, SBC" if "aptx" in combined_lower else "AAC, SBC"),
+                "weight": "Lightweight Over-Ear" if cat == "headphones" else "Ergonomic In-Ear",
+            },
+            "pros": [
+                body[:110].rstrip(".") + "." if body else f"Live Indian listing on {_merchant_from_url(href)}",
+                f"Detected at ₹{price_inr:,} on {_merchant_from_url(href)}",
+            ],
+            "cons": ["Specs extracted from live web search snippet"],
+            "scores": _infer_scores_from_text(combined, price_inr, cat),
+            "url": href,
+            "merchant": _merchant_from_url(href),
+            "live_web_result": True,
+        })
+
+    return web_products, catalog_updates
+
+
+def _fetch_live_ddg_products(
+    query_text: str | None,
+    category: str,
+    min_price: float | None,
+    max_price: float | None,
+    price_bracket: str,
+    interests: dict[str, int],
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, str]], int]:
+    """Run live DuckDuckGo search with bounded latency and return parsed products."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    cat_phrase = "wireless earbuds tws" if category == "earbuds" else ("wireless headphones over-ear" if category == "headphones" else "wireless earbuds headphones")
+    budget_phrase = ""
+    if max_price is not None:
+        budget_phrase = f"under Rs {int(max_price)}"
+    elif min_price is not None:
+        budget_phrase = f"above Rs {int(min_price)}"
+    elif price_bracket == "budget":
+        budget_phrase = "under Rs 2500"
+    elif price_bracket == "mid":
+        budget_phrase = "under Rs 8000"
+    elif price_bracket == "premium":
+        budget_phrase = "above Rs 10000"
+
+    top_dims = [k for k, v in sorted(interests.items(), key=lambda x: -x[1]) if v >= 4][:2]
+    dim_words = {
+        "comfort": "comfortable lightweight",
+        "value": "best value for money",
+        "connectivity": "low latency multipoint bluetooth",
+        "noise_cancellation": "ANC active noise cancellation",
+        "bass": "deep bass",
+        "battery_life": "long battery",
+        "microphone": "clear mic calling",
+        "sound_quality": "audiophile sound quality",
+    }
+    focus_phrase = " ".join(dim_words.get(d, "") for d in top_dims).strip()
+
+    q1 = " ".join(part for part in ["best", cat_phrase, query_text or focus_phrase, budget_phrase, "price Amazon.in OR Flipkart"] if part).strip()
+    q2 = " ".join(part for part in ["buy", cat_phrase, budget_phrase, "site:amazon.in OR site:flipkart.com"] if part).strip()
+
+    raw_hits: list[dict[str, str]] = []
+    try:
+        with ThreadPoolExecutor(max_workers=2) as pool_exec:
+            f1 = pool_exec.submit(search_live_ddg, q1, 6)
+            f2 = pool_exec.submit(search_live_ddg, q2, 6)
+            for fut in (f1, f2):
+                try:
+                    raw_hits.extend(fut.result(timeout=4.0))
+                except Exception as exc:
+                    logger.debug("DDG future timed out or failed: %s", exc)
+    except Exception as exc:
+        logger.warning("Live DDG executor error: %s", exc)
+
+    if not raw_hits:
+        return [], {}, 0
+
+    web_products, catalog_updates = _parse_ddg_results(raw_hits, category, min_price, max_price, price_bracket)
+    return web_products, catalog_updates, len(raw_hits)
 
 
 def search_products_india(
@@ -939,8 +1292,9 @@ def search_products_india(
     min_price: float | None = None,
     max_price: float | None = None,
     interests: dict[str, int] | None = None,
+    enable_live_ddg: bool = True,
 ) -> dict[str, Any]:
-    """Search & filter top Indian market audio gear by custom budget, category, and requirements."""
+    """Search & filter Indian market audio gear via DuckDuckGo live web search + curated catalog."""
     if interests is None:
         interests = {
             "sound_quality": 3,
@@ -949,33 +1303,60 @@ def search_products_india(
             "battery_life": 3,
             "comfort": 3,
             "microphone": 3,
+            "connectivity": 3,
             "value": 3,
         }
 
-    # Start with the full catalog
-    pool = list(INDIAN_AUDIO_CATALOG)
+    parsed_query = _parse_query_constraints(query_text)
+
+    # Apply NLP-extracted category if dropdown/pill was left on 'all'
+    effective_category = category
+    if effective_category == "all" and parsed_query["category"]:
+        effective_category = parsed_query["category"]
+
+    # Apply NLP-extracted budget if explicit min/max AND specific bracket were not set
+    effective_min = min_price
+    effective_max = max_price
+    if effective_min is None and effective_max is None and price_bracket == "all":
+        effective_min = parsed_query["min_price"]
+        effective_max = parsed_query["max_price"]
+
+    if effective_min is not None and effective_max is not None and effective_min > effective_max:
+        effective_min, effective_max = effective_max, effective_min
+
+    # Live DuckDuckGo discovery & enrichment
+    live_web_products: list[dict[str, Any]] = []
+    catalog_updates: dict[str, dict[str, str]] = {}
+    live_hit_count = 0
+    if enable_live_ddg:
+        live_web_products, catalog_updates, live_hit_count = _fetch_live_ddg_products(
+            query_text=query_text,
+            category=effective_category,
+            min_price=effective_min,
+            max_price=effective_max,
+            price_bracket=price_bracket,
+            interests=interests,
+        )
+
+    # Merge curated catalog (with live URL enrichment if DDG found it) + live web discoveries
+    pool = []
+    for base_item in INDIAN_AUDIO_CATALOG:
+        item_copy = dict(base_item)
+        if item_copy["name"] in catalog_updates:
+            upd = catalog_updates[item_copy["name"]]
+            item_copy["live_web_verified"] = True
+            if upd.get("url"):
+                item_copy["url"] = upd["url"]
+                item_copy["merchant"] = upd["merchant"]
+        pool.append(item_copy)
+
+    pool.extend(live_web_products)
 
     # 1. STRICT CATEGORY FILTERING
-    # If the user selected 'earbuds' or 'headphones', filter out the opposite
-    if category in ("earbuds", "headphones"):
-        pool = [p for p in pool if p.get("category") == category]
-    elif category == "all" and query_text:
-        # If category is 'all' but user explicitly typed 'headphone' or 'over ear'
-        q_lower = query_text.lower()
-        if any(w in q_lower for w in ["headphone", "headphones", "over-ear", "over ear", "headset"]):
-            # Filter or prioritize headphones
-            hp_subset = [p for p in pool if p.get("category") == "headphones"]
-            if hp_subset:
-                pool = hp_subset
-        elif any(w in q_lower for w in ["earbud", "earbuds", "tws", "buds", "in-ear"]):
-            eb_subset = [p for p in pool if p.get("category") == "earbuds"]
-            if eb_subset:
-                pool = eb_subset
+    if effective_category in ("earbuds", "headphones"):
+        pool = [p for p in pool if p.get("category") == effective_category]
 
     # 2. STRICT BUDGET / BRACKET FILTERING (INR ₹)
-    if min_price is not None and max_price is not None and min_price > max_price:
-        min_price, max_price = max_price, min_price
-
     def _bracket_of(price: float | int) -> str:
         if price < 2500:
             return "budget"
@@ -983,14 +1364,14 @@ def search_products_india(
             return "mid"
         return "premium"
 
-    custom_budget_applied = min_price is not None or max_price is not None
+    custom_budget_applied = effective_min is not None or effective_max is not None
     if custom_budget_applied:
         budget_filtered_pool = []
         for p in pool:
             price = p["price_inr"]
-            if min_price is not None and price < min_price:
+            if effective_min is not None and price < effective_min:
                 continue
-            if max_price is not None and price > max_price:
+            if effective_max is not None and price > effective_max:
                 continue
             budget_filtered_pool.append(p)
     elif price_bracket in ("budget", "mid", "premium"):
@@ -1000,107 +1381,118 @@ def search_products_india(
     else:
         budget_filtered_pool = list(pool)
 
-    fallback_applied = False
-    if not budget_filtered_pool:
-        fallback_applied = True
+    fallback_applied = not bool(budget_filtered_pool)
 
-    # 3. SEMANTIC QUERY & INTEREST SCORING
+    # 3. SEMANTIC QUERY & PRIORITY WEIGHT SCORING
     scored_pool: list[dict[str, Any]] = []
     query_words = set(re.findall(r"\w+", (query_text or "").lower()))
+    concept_to_score_key = {
+        "mic": "mic",
+        "bass": "bass",
+        "anc": "anc",
+        "battery": "battery",
+        "comfort": "comfort",
+        "connectivity": "connectivity",
+        "sound": "sound",
+        "value": "value",
+    }
 
     for p in budget_filtered_pool:
-        score = _match_interest_score(p, interests)
+        base_interest_score = _match_interest_score(p, interests)
         name_lower = p["name"].lower()
         brand_lower = p["brand"].lower()
         pros_str = " ".join(p.get("pros", [])).lower()
         specs_str = " ".join(str(v) for v in p.get("specs", {}).values()).lower()
 
-        # Keyword match bonuses
+        query_adj = 0.0
         if query_words:
-            # Exact brand match bonus
             if brand_lower in query_words:
-                score = min(99.0, score + 15.0)
-
-            # Name words match
+                query_adj += 6.0
             for w in query_words:
                 if len(w) > 2 and w in name_lower:
-                    score = min(99.0, score + 8.0)
-                if w in pros_str or w in specs_str:
-                    score = min(99.0, score + 4.0)
+                    query_adj += 4.0
+                if len(w) > 3 and (w in pros_str or w in specs_str):
+                    query_adj += 1.2
 
-            # Special concept matches
-            if any(w in query_words for w in ["mic", "calling", "zoom", "teams", "office"]):
-                score = min(99.0, score + (p["scores"].get("mic", 7) - 7) * 4)
-            if any(w in query_words for w in ["bass", "punchy", "thump", "subwoofer"]):
-                score = min(99.0, score + (p["scores"].get("bass", 7) - 7) * 4)
-            if any(w in query_words for w in ["anc", "noise", "quiet", "travel", "flight"]):
-                score = min(99.0, score + (p["scores"].get("anc", 7) - 7) * 4)
-            if any(w in query_words for w in ["battery", "playtime", "long"]):
-                score = min(99.0, score + (p["scores"].get("battery", 7) - 7) * 4)
-            if any(w in query_words for w in ["comfort", "soft", "light", "lightweight"]):
-                score = min(99.0, score + (p["scores"].get("comfort", 7) - 7) * 4)
+            for concept in parsed_query["concepts"]:
+                if concept == "gym":
+                    if any(k in pros_str or k in specs_str for k in ("ipx", "ip5", "sweat", "gym", "workout", "secure")):
+                        query_adj += 5.0
+                    query_adj += (float(p["scores"].get("comfort", 7.0)) - 7.5) * 1.5
+                elif concept in concept_to_score_key:
+                    s_key = concept_to_score_key[concept]
+                    query_adj += (float(p["scores"].get(s_key, 7.0)) - 7.5) * 2.0
+
+            # Blend 75% priority-weighted interest alignment + 25% query relevance
+            final_score = max(10.0, min(99.0, base_interest_score + max(-8.0, min(14.0, query_adj))))
+        else:
+            final_score = base_interest_score
 
         item = dict(p)
-        item["match_score"] = round(score, 1)
+        item["match_score"] = round(final_score, 1)
         item["match_reason"] = _generate_match_reason(p, query_text, interests)
         scored_pool.append(item)
 
-    # Sort descending by match score
-    scored_pool.sort(key=lambda x: x["match_score"], reverse=True)
+    # Sort descending by match score, tie-break by rating
+    scored_pool.sort(key=lambda x: (x["match_score"], x.get("rating", 0)), reverse=True)
 
     # Segregate into brackets from the whole pool for bracket navigation
     budget_items = [p for p in pool if p["price_bracket"] == "budget"][:5]
     mid_items = [p for p in pool if p["price_bracket"] == "mid"][:5]
     premium_items = [p for p in pool if p["price_bracket"] == "premium"][:5]
 
-    # Top overall from the filtered matching pool
     top_overall = scored_pool[:3]
 
-    # Generate helpful market insight text
     filter_desc = []
-    if category != "all":
-        filter_desc.append(category.capitalize())
-    if min_price is not None and max_price is not None:
-        filter_desc.append(f"₹{int(min_price):,}–₹{int(max_price):,}")
-    elif min_price is not None:
-        filter_desc.append(f"> ₹{int(min_price):,}")
-    elif max_price is not None:
-        filter_desc.append(f"< ₹{int(max_price):,}")
+    if effective_category != "all":
+        filter_desc.append(effective_category.capitalize())
+    if effective_min is not None and effective_max is not None:
+        filter_desc.append(f"₹{int(effective_min):,}–₹{int(effective_max):,}")
+    elif effective_min is not None:
+        filter_desc.append(f"> ₹{int(effective_min):,}")
+    elif effective_max is not None:
+        filter_desc.append(f"< ₹{int(effective_max):,}")
     elif price_bracket != "all":
         filter_desc.append(f"{price_bracket.capitalize()} bracket")
 
     insight_prefix = f"Filtered for {', '.join(filter_desc)}: " if filter_desc else ""
+    ddg_note = (
+        f" + {live_hit_count} live DuckDuckGo web hits"
+        if live_hit_count > 0
+        else " (verified Indian catalog)"
+    )
     if fallback_applied:
-        if min_price is not None and max_price is not None:
-            range_desc = f"between ₹{int(min_price):,} and ₹{int(max_price):,}"
-        elif min_price is not None:
-            range_desc = f"above ₹{int(min_price):,}"
-        elif max_price is not None:
-            range_desc = f"under ₹{int(max_price):,}"
+        if effective_min is not None and effective_max is not None:
+            range_desc = f"between ₹{int(effective_min):,} and ₹{int(effective_max):,}"
+        elif effective_min is not None:
+            range_desc = f"above ₹{int(effective_min):,}"
+        elif effective_max is not None:
+            range_desc = f"under ₹{int(effective_max):,}"
         else:
             range_desc = f"in the {price_bracket} bracket"
         live_insights = f"No exact matches found {range_desc}. Try widening the budget range or switching category."
     else:
-        live_insights = f"{insight_prefix}Found {len(scored_pool)} top-rated Indian market models ranked by your requirements."
+        live_insights = f"{insight_prefix}Found {len(scored_pool)} matching Indian market models{ddg_note} ranked by your priorities."
 
     return {
-        "matches": scored_pool,  # The exact filtered and query-ranked products!
+        "matches": scored_pool,
         "budget": budget_items,
         "mid": mid_items,
         "premium": premium_items,
         "top_overall": top_overall,
-        "total_analyzed": len(INDIAN_AUDIO_CATALOG),
+        "total_analyzed": len(pool),
         "total_matching": len(scored_pool),
+        "live_web_count": live_hit_count,
         "fallback_applied": fallback_applied,
         "live_market_insights": live_insights,
         "applied_filters": {
-            "category": category,
-            "min_price": min_price,
-            "max_price": max_price,
-            "price_bracket": price_bracket,
+            "category": effective_category,
+            "min_price": effective_min,
+            "max_price": effective_max,
+            "price_bracket": price_bracket if not custom_budget_applied else "all",
             "query_text": query_text,
         },
-        "source": "duckduckgo_live_market",
+        "source": "duckduckgo_live_market" if live_hit_count > 0 else "verified_indian_catalog",
     }
 
 

@@ -101,12 +101,14 @@ export function ProductAdvisor() {
     priceBracket?: "all" | "budget" | "mid" | "premium"
     minPrice?: string
     maxPrice?: string
+    queryText?: string
     searchMode?: "web" | "dataset"
   }) => {
     const activeCategory = overrides?.category ?? category
     const activeBracket = overrides?.priceBracket ?? priceBracket
     const activeMinStr = overrides?.minPrice !== undefined ? overrides.minPrice : minPrice
     const activeMaxStr = overrides?.maxPrice !== undefined ? overrides.maxPrice : maxPrice
+    const activeQuery = overrides?.queryText !== undefined ? overrides.queryText : queryText
     const activeMode = overrides?.searchMode ?? searchMode
 
     let parsedMin = activeMinStr.trim() !== "" ? parseFloat(activeMinStr) : null
@@ -128,7 +130,7 @@ export function ProductAdvisor() {
         price_bracket: parsedMin !== null || parsedMax !== null ? "all" : activeBracket,
         min_price: parsedMin,
         max_price: parsedMax,
-        query_text: queryText.trim() || null,
+        query_text: activeQuery.trim() || null,
         interests,
       }
 
@@ -183,107 +185,7 @@ export function ProductAdvisor() {
   return (
     <div className="space-y-12 pb-16">
       {/* ────────────────────────────────────────────────────────── */}
-      {/* 1. OVERALL TOP 3 IN INDIA HERO SHOWCASE                    */}
-      {/* ────────────────────────────────────────────────────────── */}
-      <section aria-labelledby="top-3-title" className="space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 gap-1.5 py-1 px-3">
-                <Award className="size-3.5" /> National Ranking
-              </Badge>
-              <span className="text-xs font-medium text-muted-foreground">Calibrated over 5,196+ reviews</span>
-            </div>
-            <h2 id="top-3-title" className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-heading">
-              Overall Top 3 in India
-            </h2>
-            <p className="text-sm text-muted-foreground max-w-2xl mt-1">
-              The highest-performing audio devices in India across all categories, evaluated for acoustics, build, real-world Indian conditions, and price-to-performance.
-            </p>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="grid gap-6 md:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-64 animate-pulse rounded-2xl border border-border/60 bg-muted/20 p-6" />
-            ))}
-          </div>
-        ) : (
-          <div className="grid gap-6 md:grid-cols-3">
-            {brackets?.overall_top_3_india.map((item, idx) => {
-              const badgeColors = [
-                "border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400",
-                "border-blue-500/50 bg-blue-500/10 text-blue-600 dark:text-blue-400",
-                "border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-              ]
-              return (
-                <div
-                  key={item.asin}
-                  className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
-                >
-                  <div className="absolute top-0 right-0 h-28 w-28 -mr-8 -mt-8 rounded-full bg-primary/5 blur-2xl" />
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold", badgeColors[idx % 3])}>
-                        <Award className="size-3.5" />
-                        {item.award || `#${idx + 1} Ranked in India`}
-                      </span>
-                      <span className="text-xs font-mono font-medium text-muted-foreground uppercase">
-                        {item.category === "earbuds" ? "TWS Earbuds" : "Over-Ear"}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 text-lg font-bold tracking-tight text-foreground line-clamp-2">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                      {item.award_reason || "Exceptional acoustic fidelity and proven real-world reliability."}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {item.top_strengths.map((str) => (
-                        <span key={str} className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground/80">
-                          ✓ {str}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 border-t border-border/60 pt-4">
-                    <div className="flex items-end justify-between">
-                      <div>
-                        <span className="text-[11px] font-medium text-muted-foreground">VERA Calibrated Score</span>
-                        <div className="flex items-baseline gap-1.5 mt-0.5">
-                          <span className="text-2xl font-extrabold text-foreground">{item.corrected_score.toFixed(2)}</span>
-                          <span className="text-xs text-muted-foreground">/ 5.0</span>
-                          <span className="text-[11px] text-muted-foreground">±{item.uncertainty.toFixed(2)}</span>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <span className="text-[11px] font-medium text-muted-foreground">Typical Price</span>
-                        <div className="text-lg font-bold text-foreground">
-                          {item.price_inr ? `₹${item.price_inr.toLocaleString("en-IN")}` : "Check Price"}
-                        </div>
-                      </div>
-                    </div>
-
-                    <Link
-                      href={`/products/${encodeURIComponent(item.asin)}`}
-                      className="mt-4 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-primary/10 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-                    >
-                      Inspect Full Telemetry &amp; Reviews <ArrowRight className="size-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* ────────────────────────────────────────────────────────── */}
-      {/* 2. RAG & MULTI-ASPECT SEARCH & FILTER ADVISOR             */}
+      {/* RAG & MULTI-ASPECT SEARCH & FILTER ADVISOR                 */}
       {/* ────────────────────────────────────────────────────────── */}
       <section aria-labelledby="advisor-query-title" className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-sm">
         <div className="max-w-3xl">
@@ -359,17 +261,27 @@ export function ProductAdvisor() {
           {/* Natural language query input */}
           <div className="space-y-2">
             <Label htmlFor="search-description" className="text-sm font-semibold">
-              Describe what you need <span className="text-xs font-normal text-muted-foreground">(Optional text query)</span>
+              Describe what you need <span className="text-xs font-normal text-muted-foreground">(Optional text query — supports budgets like &quot;under ₹5,000&quot;)</span>
             </Label>
-            <div className="relative">
-              <Search className="absolute left-3.5 top-3.5 size-4 text-muted-foreground" />
-              <Input
-                id="search-description"
-                placeholder="e.g. Bass-heavy earbuds with long battery for gym workouts, or comfortable over-ear headphones for office calls..."
-                value={queryText}
-                onChange={(e) => setQueryText(e.target.value)}
-                className="h-12 pl-10 pr-4 rounded-xl bg-background"
-              />
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-3.5 top-3.5 size-4 text-muted-foreground" />
+                <Input
+                  id="search-description"
+                  placeholder="e.g. Bass-heavy earbuds with long battery for gym workouts, or comfortable over-ear headphones for office calls..."
+                  value={queryText}
+                  onChange={(e) => setQueryText(e.target.value)}
+                  className="h-12 pl-10 pr-4 rounded-xl bg-background"
+                />
+              </div>
+              <Button
+                type="submit"
+                disabled={searching}
+                className="h-12 px-5 rounded-xl font-semibold gap-1.5 shrink-0"
+              >
+                <Search className="size-4" />
+                <span className="hidden sm:inline">{searching ? "Searching..." : "Search"}</span>
+              </Button>
             </div>
             {/* Quick Suggestions */}
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
@@ -378,8 +290,12 @@ export function ProductAdvisor() {
                 <button
                   key={q}
                   type="button"
-                  onClick={() => setQueryText(q)}
-                  className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs text-foreground/80 hover:bg-muted hover:text-foreground transition-colors"
+                  disabled={searching}
+                  onClick={() => {
+                    setQueryText(q)
+                    void runSearch({ queryText: q })
+                  }}
+                  className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs text-foreground/80 hover:bg-muted hover:text-foreground transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {q}
                 </button>
@@ -574,7 +490,10 @@ export function ProductAdvisor() {
                 </p>
               </div>
               <Badge className="w-fit bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs font-semibold">
-                DuckDuckGo Live Search • {webResults.matches?.length ?? webResults.total_analyzed} Matching Models
+                {webResults.live_web_count && webResults.live_web_count > 0
+                  ? `DuckDuckGo Live (${webResults.live_web_count} web hits) • `
+                  : "Indian Audio Catalog • "}
+                {webResults.matches?.length ?? webResults.total_analyzed} Matching Models
               </Badge>
             </div>
 

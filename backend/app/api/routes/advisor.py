@@ -48,11 +48,11 @@ class AdvisorQuery(BaseModel):
         default_factory=lambda: {
             "sound_quality": 3,
             "noise_cancellation": 3,
-            "connectivity": 3,
+            "bass": 3,
             "battery_life": 3,
             "comfort": 3,
             "microphone": 3,
-            "build_quality": 3,
+            "connectivity": 3,
             "value": 3,
         }
     )
@@ -81,20 +81,26 @@ def _compute_semantic_score(query: str, product_title: str, aspect_summary: dict
     # Keyword concept matches
     bonus = 0.0
     for w in q_words:
-        if w in ("bass", "punchy", "subwoofer") and aspect_summary.get("bass", {}).get("net_sentiment", 0) > 0.5:
-            bonus += 0.2
-        elif w in ("anc", "noise", "cancel", "cancelling", "quiet") and aspect_summary.get("noise_cancellation", {}).get("net_sentiment", 0) > 0.6:
+        if w in ("bass", "punchy", "subwoofer", "edm") and aspect_summary.get("bass", {}).get("net_sentiment", 0) > 0.4:
             bonus += 0.25
-        elif w in ("mic", "calling", "calls", "voice", "zoom", "teams") and aspect_summary.get("microphone", {}).get("net_sentiment", 0) > 0.5:
-            bonus += 0.2
-        elif w in ("gym", "workout", "running", "fit", "sweat") and aspect_summary.get("fit", {}).get("net_sentiment", 0) > 0.6:
-            bonus += 0.2
-        elif w in ("battery", "commute", "travel", "hours") and aspect_summary.get("battery_life", {}).get("net_sentiment", 0) > 0.7:
-            bonus += 0.2
-        elif w in ("comfort", "comfortable", "headband", "glasses") and aspect_summary.get("comfort", {}).get("net_sentiment", 0) > 0.6:
-            bonus += 0.2
+        elif w in ("anc", "noise", "cancel", "cancelling", "canceling", "quiet", "travel", "train", "flight") and aspect_summary.get("noise_cancellation", {}).get("net_sentiment", 0) > 0.5:
+            bonus += 0.30
+        elif w in ("mic", "microphone", "calling", "calls", "call", "voice", "zoom", "teams", "office") and aspect_summary.get("microphone", {}).get("net_sentiment", 0) > 0.4:
+            bonus += 0.25
+        elif w in ("gym", "workout", "running", "fit", "sweat") and aspect_summary.get("fit", {}).get("net_sentiment", 0) > 0.4:
+            bonus += 0.25
+        elif w in ("battery", "commute", "hours", "playtime") and aspect_summary.get("battery_life", {}).get("net_sentiment", 0) > 0.5:
+            bonus += 0.25
+        elif w in ("comfort", "comfortable", "headband", "glasses", "light", "lightweight") and aspect_summary.get("comfort", {}).get("net_sentiment", 0) > 0.4:
+            bonus += 0.25
+        elif w in ("bluetooth", "latency", "gaming", "multipoint", "wireless", "connectivity", "lossless", "ldac", "aptx") and aspect_summary.get("connectivity", {}).get("net_sentiment", 0) > 0.4:
+            bonus += 0.25
+        elif w in ("audiophile", "soundstage", "clarity", "vocal", "studio") and aspect_summary.get("sound_quality", {}).get("net_sentiment", 0) > 0.5:
+            bonus += 0.25
+        elif w in ("value", "budget", "affordable", "worth") and aspect_summary.get("value", {}).get("net_sentiment", 0) > 0.5:
+            bonus += 0.25
 
-    return min(1.0, title_overlap * 0.6 + bonus)
+    return min(1.0, title_overlap * 0.5 + bonus)
 
 
 def _format_product(p: Product, match_score: float | None = None, reason: str | None = None) -> dict[str, Any]:
@@ -218,15 +224,25 @@ def recommend_products(query: AdvisorQuery, db: Session = Depends(get_db)) -> di
     Scores products against the user's points of interest (Audio, ANC, Connectivity, Battery, etc.),
     natural language search query, and price constraints.
     """
+    from app.services.web_search import _parse_query_constraints, _priority_weight
+
+    parsed_q = _parse_query_constraints(query.query_text)
     products = db.query(Product).filter(Product.corrected_score.is_not(None)).all()
 
-    # Filter category
-    if query.category != "all":
-        products = [p for p in products if p.product_category == query.category]
+    # Filter category (supports NLP category from query_text when set to 'all')
+    effective_category = query.category
+    if effective_category == "all" and parsed_q["category"]:
+        effective_category = parsed_q["category"]
+    if effective_category != "all":
+        products = [p for p in products if p.product_category == effective_category]
 
     # Custom min/max budget overrides preset price_bracket if provided
     min_p = query.min_price
     max_p = query.max_price
+    if min_p is None and max_p is None and query.price_bracket == "all":
+        min_p = parsed_q["min_price"]
+        max_p = parsed_q["max_price"]
+
     if min_p is not None and max_p is not None and min_p > max_p:
         min_p, max_p = max_p, min_p
 
@@ -239,47 +255,48 @@ def recommend_products(query: AdvisorQuery, db: Session = Depends(get_db)) -> di
         products = [p for p in products if _categorize_bracket(p.price_inr) == query.price_bracket]
 
     user_weights = query.interests
-    norm_w = sum(user_weights.values()) or 1.0
+    eff_weights = {asp: _priority_weight(w) for asp, w in user_weights.items()}
+    norm_w = sum(eff_weights.values()) or 1.0
 
     scored_items = []
     for p in products:
         aspects = p.aspect_summary or {}
 
-        # 1. Aspect score (-1 to 1 weighted average, scaled to 0 to 1)
+        # 1. Non-linear priority-weighted aspect score (-1 to 1 scaled to 0 to 1)
         aspect_dot = 0.0
-        matched_aspects = []
-        for asp, weight in user_weights.items():
+        matched_pairs: list[tuple[int, float, str]] = []
+        for asp, raw_w in user_weights.items():
             asp_data = aspects.get(asp, {})
-            net = asp_data.get("net_sentiment", 0.0) if isinstance(asp_data, dict) else 0.0
-            # weight normalized
-            aspect_dot += (net * (weight / norm_w))
-            if weight >= 4 and net >= 0.6:
-                matched_aspects.append(asp.replace("_", " ").title())
+            net = float(asp_data.get("net_sentiment", 0.0)) if isinstance(asp_data, dict) else 0.0
+            aspect_dot += net * (eff_weights[asp] / norm_w)
+            if raw_w >= 4 and net >= 0.35:
+                matched_pairs.append((raw_w, net, asp.replace("_", " ").title()))
+
+        matched_pairs.sort(key=lambda x: (-x[0], -x[1]))
+        matched_aspects = [label for _, _, label in matched_pairs]
 
         # Scale aspect dot from [-1, 1] to [0, 1]
         aspect_score = (aspect_dot + 1.0) / 2.0
 
         # 2. VERA rating score (1 to 5 scaled to 0 to 1)
         vera_score = ((p.corrected_score or 3.5) - 1.0) / 4.0
-        # Penalize high uncertainty
         vera_score -= (p.uncertainty or 0.15) * 0.2
 
         # 3. Semantic / Query text score
         semantic_score = _compute_semantic_score(query.query_text or "", p.title or "", aspects)
 
-        # Composite match score: 50% Aspect alignment + 30% VERA quality + 20% Semantic relevance
         if query.query_text and query.query_text.strip():
-            final_match = 0.45 * aspect_score + 0.30 * vera_score + 0.25 * semantic_score
+            final_match = 0.55 * aspect_score + 0.20 * vera_score + 0.25 * semantic_score
         else:
-            final_match = 0.60 * aspect_score + 0.40 * vera_score
+            final_match = 0.75 * aspect_score + 0.25 * vera_score
 
-        # Reason string
+        # Reason string strictly reflecting user's highest-weighted aspects
         reasons = []
         if matched_aspects:
             reasons.append(f"Excels in {', '.join(matched_aspects[:2])}")
-        if p.corrected_score and p.corrected_score >= 4.4:
+        if p.corrected_score and p.corrected_score >= 4.2:
             reasons.append(f"VERA verified {p.corrected_score:.1f} rating")
-        if _categorize_bracket(p.price_inr) == "budget":
+        if user_weights.get("value", 3) >= 4 and _categorize_bracket(p.price_inr) == "budget":
             reasons.append("budget friendly")
         reason_str = " • ".join(reasons) if reasons else "Good balanced fit"
 

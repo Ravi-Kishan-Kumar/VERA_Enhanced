@@ -150,6 +150,8 @@ export type WebProductItem = {
   match_reason?: string;
   url: string;
   merchant: string;
+  live_web_verified?: boolean;
+  live_web_result?: boolean;
 };
 
 export type WebAdvisorResponse = {
@@ -160,6 +162,7 @@ export type WebAdvisorResponse = {
   top_overall: WebProductItem[];
   total_analyzed: number;
   total_matching: number;
+  live_web_count?: number;
   fallback_applied?: boolean;
   live_market_insights: string;
   applied_filters?: {
